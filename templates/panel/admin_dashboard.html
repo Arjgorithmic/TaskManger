@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Admin Dashboard</h1>
+<p>Managed Users: {{ managed_users.count }}</p>
+<p><a href="{% url 'panel:task_list' %}">View Tasks</a> | <a href="{% url 'panel:task_create' %}">Create Task</a></p>
+{% endblock %}

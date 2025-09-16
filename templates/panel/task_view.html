@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Task: {{ task.title }}</h2>
+<p><strong>Description:</strong> {{ task.description }}</p>
+<p><strong>Assigned To:</strong> {{ task.assigned_to.username }}</p>
+<p><strong>Status:</strong> {{ task.get_status_display }}</p>
+
+{% if task.status == 'completed' %}
+  <div class="card mt-3">
+    <div class="card-header">Completion Report</div>
+    <div class="card-body">
+      <p><strong>Report:</strong> {{ task.completion_report }}</p>
+      <p><strong>Worked Hours:</strong> {{ task.worked_hours }}</p>
+    </div>
+  </div>
+{% else %}
+  <p>Task is not completed yet.</p>
+{% endif %}
+{% endblock %}

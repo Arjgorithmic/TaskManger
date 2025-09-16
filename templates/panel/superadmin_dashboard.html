@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>SuperAdmin Dashboard</h1>
+<p>Users: {{ users_count }}, Tasks: {{ tasks_count }}</p>
+<ul>
+  <li><a href="{% url 'panel:user_list' %}">Manage Users</a></li>
+  <li><a href="{% url 'panel:task_list' %}">Manage Tasks</a></li>
+</ul>
+{% endblock %}
